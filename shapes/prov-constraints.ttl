@@ -1,0 +1,35 @@
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix openfacilityal: <https://w3id.org/fifi/alignment#> .
+
+# OpenFacility core. Shapes on the derived PROV view that the OWL axioms of PROV-O cannot state: a subset of the W3C
+# PROV-CONSTRAINTS ordering constraints (https://www.w3.org/TR/prov-constraints/#event-ordering-constraints),
+# where the OpenFacility data has the times. The shapes generated from PROV-O run next to these.
+
+openfacilityal:StartPrecedesEndShape
+  a sh:NodeShape ;
+  sh:targetSubjectsOf prov:startedAtTime ;
+  sh:name "PROV-CONSTRAINTS start-precedes-end" ;
+  sh:description "The start of an activity precedes its end (schema:startTime <= schema:endTime)." ;
+  sh:property [
+    sh:path prov:startedAtTime ;
+    sh:lessThanOrEquals prov:endedAtTime ;
+  ] .
+
+openfacilityal:InformedOrderShape
+  a sh:NodeShape ;
+  sh:targetSubjectsOf prov:wasInformedBy ;
+  sh:name "PROV-CONSTRAINTS wasInformedBy-ordering" ;
+  sh:description """When an activity was informed by another (the access chain, reverse of schema:result),
+    the informant starts before the informed activity ends.""" ;
+  sh:sparql [
+    a sh:SPARQLConstraint ;
+    sh:message "informed by {?informant}, which starts ({?start}) after this activity ends ({?end})" ;
+    sh:select """
+      PREFIX prov: <http://www.w3.org/ns/prov#>
+      SELECT $this ?informant ?start ?end WHERE {
+        $this prov:wasInformedBy ?informant ; prov:endedAtTime ?end .
+        ?informant prov:startedAtTime ?start .
+        FILTER(?start > ?end)
+      }""" ;
+  ] .

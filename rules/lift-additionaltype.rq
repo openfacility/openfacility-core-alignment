@@ -1,0 +1,10 @@
+# patterns.md §1: a SOSA/SSN class is written as schema:additionalType in the data (sosa:Sample on samples).
+# In the derived view it is the rdf:type.
+PREFIX schema: <http://schema.org/>
+
+CONSTRUCT { ?x a ?class }
+WHERE {
+  ?x schema:additionalType ?class .
+  FILTER(isIRI(?class) && (STRSTARTS(STR(?class), "http://www.w3.org/ns/sosa/")
+                           || STRSTARTS(STR(?class), "http://www.w3.org/ns/ssn/")))
+}

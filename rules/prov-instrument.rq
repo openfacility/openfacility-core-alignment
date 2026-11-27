@@ -1,0 +1,13 @@
+# README.md, PROV: instrument -> prov:used, the official IRI only.
+# An instrument is resolved to its exact match (sameAs; a close match, isSimilarTo, may name several instruments
+# and is not followed, as in dataset.md). With no exact match it stands for itself: the official IRI, or an alias
+# (check_sosa.py counts the sessions with only unmatched aliases as alias-only).
+PREFIX schema: <http://schema.org/>
+PREFIX prov:   <http://www.w3.org/ns/prov#>
+
+CONSTRUCT { ?act prov:used ?instr }
+WHERE {
+  ?act a schema:Action ; schema:instrument ?i .
+  OPTIONAL { ?i schema:sameAs ?m }
+  BIND(COALESCE(?m, ?i) AS ?instr)
+}

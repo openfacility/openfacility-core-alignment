@@ -1,0 +1,30 @@
+# README.md, SOSA/SSN: the session (AssessAction, a sosa:Observation by align.ttl)
+#   object (a sample, additionalType sosa:Sample) -> sosa:hasFeatureOfInterest
+#   result (not an action)                        -> sosa:hasResult, a sosa:Result
+#   instrument, resolved as in prov-instrument.rq (exact matches only) -> sosa:madeBySensor, a sosa:Sensor
+# The instrument is a sosa:Sensor in the derived view only: the data has no SOSA/SSN
+# type on instruments, and sosa:Sensor rdfs:subClassOf ssn:System. Being a sensor is the role it plays in the observation.
+PREFIX schema: <http://schema.org/>
+PREFIX sosa:   <http://www.w3.org/ns/sosa/>
+
+CONSTRUCT {
+  ?act sosa:hasFeatureOfInterest ?sample .
+  ?act sosa:hasResult ?result .
+  ?result a sosa:Result .
+  ?act sosa:madeBySensor ?sensor .
+  ?sensor a sosa:Sensor .
+}
+WHERE {
+  ?act a schema:AssessAction .
+  {
+    ?act schema:object ?sample .
+    ?sample schema:additionalType sosa:Sample .
+  } UNION {
+    ?act schema:result ?result .
+    FILTER NOT EXISTS { ?result a schema:Action }
+  } UNION {
+    ?act schema:instrument ?i .
+    OPTIONAL { ?i schema:sameAs ?m }
+    BIND(COALESCE(?m, ?i) AS ?sensor)
+  }
+}

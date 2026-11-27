@@ -1,0 +1,25 @@
+# README.md, PROV: agent / participant -> OrganizationRole is a prov:Association (the same node), with prov:agent
+# the person and prov:wasAssociatedWith from the action. A direct agent (a Person, or the ResearchProject of a
+# ReserveAction) and the provider (the facility) are prov:wasAssociatedWith only.
+# Not a subPropertyOf axiom: the value of agent / participant is an OrganizationRole, which is not a prov:Agent.
+PREFIX schema: <http://schema.org/>
+PREFIX prov:   <http://www.w3.org/ns/prov#>
+
+CONSTRUCT {
+  ?act prov:qualifiedAssociation ?role .
+  ?role a prov:Association ; prov:agent ?who .
+  ?act prov:wasAssociatedWith ?who .
+}
+WHERE {
+  ?act a schema:Action .
+  {
+    ?act schema:agent|schema:participant ?role .
+    ?role a schema:OrganizationRole .
+    OPTIONAL { ?role schema:agent|schema:participant ?who }
+  } UNION {
+    ?act schema:agent|schema:participant ?who .
+    FILTER NOT EXISTS { ?who a schema:OrganizationRole }
+  } UNION {
+    ?act schema:provider ?who .
+  }
+}

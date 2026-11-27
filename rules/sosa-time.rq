@@ -1,0 +1,22 @@
+# README.md, SOSA/SSN: startTime, endTime -> sosa:phenomenonTime, a time:Interval; endTime -> sosa:resultTime.
+# An instant with a time zone is time:inXSDDateTimeStamp (xsd:dateTimeStamp needs one), else time:inXSDDateTime.
+PREFIX schema: <http://schema.org/>
+PREFIX sosa:   <http://www.w3.org/ns/sosa/>
+PREFIX time:   <http://www.w3.org/2006/time#>
+PREFIX xsd:    <http://www.w3.org/2001/XMLSchema#>
+
+CONSTRUCT {
+  ?act sosa:phenomenonTime _:interval ; sosa:resultTime ?end .
+  _:interval a time:Interval ; time:hasBeginning _:begin ; time:hasEnd _:stop .
+  _:begin a time:Instant ; ?beginProp ?beginValue .
+  _:stop a time:Instant ; ?endProp ?endValue .
+}
+WHERE {
+  ?act a schema:AssessAction ; schema:startTime ?start ; schema:endTime ?end .
+  BIND(REGEX(STR(?start), "(Z|[+-][0-9]{2}:[0-9]{2})$") AS ?startZone)
+  BIND(REGEX(STR(?end), "(Z|[+-][0-9]{2}:[0-9]{2})$") AS ?endZone)
+  BIND(IF(?startZone, time:inXSDDateTimeStamp, time:inXSDDateTime) AS ?beginProp)
+  BIND(IF(?startZone, STRDT(STR(?start), xsd:dateTimeStamp), ?start) AS ?beginValue)
+  BIND(IF(?endZone, time:inXSDDateTimeStamp, time:inXSDDateTime) AS ?endProp)
+  BIND(IF(?endZone, STRDT(STR(?end), xsd:dateTimeStamp), ?end) AS ?endValue)
+}

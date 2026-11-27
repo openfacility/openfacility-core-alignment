@@ -1,0 +1,47 @@
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix openfacilityal: <https://w3id.org/fifi/alignment#> .
+
+# OpenFacility core. Known gaps: axioms of the official ontologies that the OpenFacility model does not meet, on purpose or because
+# the facility records do not hold the information. The SOSA check reports the matching findings as warnings
+# instead of errors. Each gap names the key of a generated shape (openfacilityal:key) and says why (rdfs:comment).
+# Only a maintainer adds a gap, for a documented decision (README.md, Known gaps); a key that no generated
+# shape has any more is an error.
+
+# SSN (https://www.w3.org/ns/ssn/) restricts sosa:Observation more than SOSA core does. An OpenFacility session is one
+# observation of the samples of the experiment by the instrument, with the datasets as results.
+
+openfacilityal:gap-observation-feature
+  openfacilityal:key "sosa:Observation sosa:hasFeatureOfInterest cardinality" ;
+  rdfs:comment """SSN: exactly one feature of interest per observation. A session measures several samples (0..n), and
+    the facility records do not split the session into one observation per sample.""" .
+
+openfacilityal:gap-observation-property
+  openfacilityal:key "sosa:Observation sosa:observedProperty cardinality" ;
+  rdfs:comment """SSN: exactly one observed property. The records name the technique (dataset keywords), not the
+    property of the sample that is observed.""" .
+
+openfacilityal:gap-observation-stimulus
+  openfacilityal:key "sosa:Observation ssn:wasOriginatedBy cardinality" ;
+  rdfs:comment "SSN: exactly one stimulus. The records do not describe the probe (beam, field) as a stimulus." .
+
+openfacilityal:gap-feature-property
+  openfacilityal:key "sosa:FeatureOfInterest ssn:hasProperty minCardinality" ;
+  rdfs:comment "SSN: a feature of interest has a property. Samples carry a name and a description only." .
+
+openfacilityal:gap-sample-sampling
+  openfacilityal:key "sosa:Sample sosa:isResultOf minCardinality" ;
+  rdfs:comment "SSN: a sample is the result of a sampling. The records do not describe the sample preparation." .
+
+openfacilityal:gap-result-sampling
+  openfacilityal:key "sosa:Result sosa:isResultOf minCardinality" ;
+  rdfs:comment """SSN: a result is the result of something. Datasets always are (sosa:hasResult of the session); a sample is
+    a sosa:Result too in SSN (sosa:Sample rdfs:subClassOf sosa:Result), with no sampling recorded (above).""" .
+
+openfacilityal:gap-sample-of
+  openfacilityal:key "sosa:Sample sosa:isSampleOf minCardinality" ;
+  rdfs:comment "SSN: a sample is a sample of a larger feature. The records do not name it (open question in sample.md)." .
+
+openfacilityal:gap-sensor-procedure
+  openfacilityal:key "sosa:Sensor ssn:implements minCardinality" ;
+  rdfs:comment """SSN: a sensor implements a procedure. The instrument techniques (keywords) are not modelled as
+    sosa:Procedure.""" .

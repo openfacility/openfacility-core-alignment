@@ -1,0 +1,7 @@
+{
+  "@context": "https://schema.org",
+  "@type": "AssessAction",
+  "@id": "https://w3id.org/example/EXAMPLE-DATACAT-ES-900003",
+  "startTime": "2026-09-26T23:40:00Z",
+  "endTime": "2026-09-26T08:10:00Z"
+}

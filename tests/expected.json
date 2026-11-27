@@ -1,0 +1,16 @@
+{
+  "prov": {
+    "invalid/end-before-start.json": "PROV-CONSTRAINTS start-precedes-end",
+    "invalid/informed-order.json": "PROV-CONSTRAINTS wasInformedBy-ordering",
+    "invalid/result-not-entity.json": "prov:generated rdfs:range prov:Entity",
+    "invalid/object-is-action.json": ["prov:used rdfs:range prov:Entity", "which are disjoint"],
+    "invalid/axiom-agent.ttl": "schema:agent rdfs:subPropertyOf prov:wasAssociatedWith",
+    "invalid/axiom-provider.ttl": "the domain schema:Dataset of schema:provider",
+    "invalid/axiom-disjoint.ttl": "falls under the disjoint classes"
+  },
+  "sosa": {
+    "invalid/external-type.json": "lint:type:sosa:Sample",
+    "invalid/additionaltype-string.json": "lint:additionalType-literal",
+    "invalid/two-official-instruments.json": "sosa:Observation sosa:madeBySensor cardinality"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "@context": {
+    "prov": "http://www.w3.org/ns/prov#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "https://w3id.org/example/EXAMPLE-DATACAT-ES-141415",
+      "@type": "prov:Activity",
+      "prov:startedAtTime": {"@value": "2026-09-26T08:10:00Z", "@type": "xsd:dateTime"},
+      "prov:endedAtTime": {"@value": "2026-09-26T23:40:00Z", "@type": "xsd:dateTime"},
+      "prov:wasInformedBy": {"@id": "https://w3id.org/example/EXAMPLE-USEROFFICE-SCH-98001"},
+      "prov:qualifiedAssociation": [
+        {
+          "@type": "prov:Association",
+          "prov:agent": {"@id": "https://w3id.org/example/EXAMPLE-USEROFFICE-USER-0001"},
+          "prov:hadRole": {"@type": "prov:Role", "rdfs:label": "Experimenter"}
+        },
+        {
+          "@type": "prov:Association",
+          "prov:agent": {"@id": "https://w3id.org/example/EXAMPLE-USEROFFICE-USER-0002"},
+          "prov:hadRole": {"@type": "prov:Role", "rdfs:label": "Facility Contact"}
+        }
+      ],
+      "prov:wasAssociatedWith": [
+        {"@id": "https://w3id.org/example/EXAMPLE-USEROFFICE-USER-0001"},
+        {"@id": "https://w3id.org/example/EXAMPLE-USEROFFICE-USER-0002"},
+        {"@id": "https://ror.org/000000000"}
+      ],
+      "prov:used": [
+        {"@id": "https://doi.org/10.0000/example-instr-0001"},
+        {"@id": "https://w3id.org/example/EXAMPLE-DATACAT-SAMPLE-141415-0001"},
+        {"@id": "_:sampleB2"}
+      ],
+      "prov:generated": {"@id": "https://doi.org/10.0000/example-session-dataset-141415"}
+    },
+    {
+      "@id": "https://w3id.org/example/EXAMPLE-USEROFFICE-SCH-98001",
+      "@type": "prov:Activity",
+      "prov:startedAtTime": {"@value": "2026-09-26T08:00:00Z", "@type": "xsd:dateTime"},
+      "prov:endedAtTime": {"@value": "2026-09-27T00:00:00Z", "@type": "xsd:dateTime"},
+      "prov:qualifiedAssociation": [
+        {
+          "@type": "prov:Association",
+          "prov:agent": {"@id": "https://w3id.org/example/EXAMPLE-USEROFFICE-USER-0001"},
+          "prov:hadRole": {"@type": "prov:Role", "rdfs:label": "Experimenter"}
+        },
+        {
+          "@type": "prov:Association",
+          "prov:agent": {"@id": "https://w3id.org/example/EXAMPLE-USEROFFICE-USER-0002"},
+          "prov:hadRole": {"@type": "prov:Role", "rdfs:label": "Facility Contact"}
+        }
+      ],
+      "prov:wasAssociatedWith": [
+        {"@id": "https://w3id.org/example/EXAMPLE-USEROFFICE-USER-0001"},
+        {"@id": "https://w3id.org/example/EXAMPLE-USEROFFICE-USER-0002"},
+        {"@id": "https://ror.org/000000000"}
+      ],
+      "prov:used": {"@id": "https://w3id.org/example/EXAMPLE-USEROFFICE-INSTR-XX01"}
+    },
+    {"@id": "_:howTo", "@type": "prov:Entity"},
+    {"@id": "https://w3id.org/example/EXAMPLE-USEROFFICE-USER-0001", "@type": "prov:Person"},
+    {"@id": "https://w3id.org/example/EXAMPLE-USEROFFICE-USER-0002", "@type": "prov:Person"},
+    {"@id": "https://ror.org/000000000", "@type": "prov:Organization"},
+    {"@id": "https://doi.org/10.0000/example-instr-0001", "@type": "prov:Entity"},
+    {"@id": "https://w3id.org/example/EXAMPLE-DATACAT-INSTR-XX01", "@type": "prov:Entity"},
+    {"@id": "https://w3id.org/example/EXAMPLE-USEROFFICE-INSTR-XX01", "@type": "prov:Entity"},
+    {"@id": "https://w3id.org/example/EXAMPLE-DATACAT-SAMPLE-141415-0001", "@type": "prov:Entity"},
+    {"@id": "_:sampleB2", "@type": "prov:Entity"},
+    {
+      "@id": "https://doi.org/10.0000/example-session-dataset-141415",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": [
+        {"@id": "https://w3id.org/example/EXAMPLE-DATACAT-SAMPLE-141415-0001"},
+        {"@id": "_:sampleB2"}
+      ]
+    }
+  ]
+}

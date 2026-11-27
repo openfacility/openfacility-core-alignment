@@ -1,0 +1,14 @@
+# README.md, PROV: the roleName of an OrganizationRole on an action -> prov:hadRole, a prov:Role with that label.
+# The role is a blank node of the derived view: OpenFacility role names are text, chosen by the domain and facility layers.
+PREFIX schema: <http://schema.org/>
+PREFIX prov:   <http://www.w3.org/ns/prov#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+
+CONSTRUCT {
+  ?role prov:hadRole _:r .
+  _:r a prov:Role ; rdfs:label ?name .
+}
+WHERE {
+  ?act a schema:Action ; schema:agent|schema:participant ?role .
+  ?role a schema:OrganizationRole ; schema:roleName ?name .
+}

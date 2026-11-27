@@ -1,0 +1,61 @@
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix schema: <http://schema.org/> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix sosa:   <http://www.w3.org/ns/sosa/> .
+@prefix openfacilityal: <https://w3id.org/fifi/alignment#> .
+
+# OpenFacility core. Alignment of the OpenFacility model (schema.org) with W3C PROV-O and SOSA/SSN: the global axioms.
+# See README.md. Each axiom is sound for every node of the OpenFacility data: its schema.org domain and range
+# (narrowed by ../profile/openfacility-core.ttl) fall under the domain and range of the target term, which
+# the static phase of the alignment checks proves. A mapping that holds only in context (an alias resolved to its official IRI,
+# a role, a dataset as the result of a session) is a rule in rules/*.rq instead.
+# These axioms stay out of the store: the alignment checks apply them to build the derived view.
+
+<https://w3id.org/fifi/alignment>
+  a owl:Ontology ;
+  rdfs:label "OpenFacility alignment with PROV-O and SOSA/SSN" .
+
+# Classes
+
+schema:Action
+  rdfs:subClassOf prov:Activity ;
+  openfacilityal:row "PROV: ReserveAction, ScheduleAction, AssessAction -> prov:Activity" .
+
+schema:AssessAction
+  rdfs:subClassOf sosa:Observation ;
+  openfacilityal:row "SOSA/SSN: AssessAction -> sosa:Observation" .
+
+schema:Person
+  rdfs:subClassOf prov:Person ;
+  openfacilityal:row "PROV: Person -> prov:Person" .
+
+schema:Organization
+  rdfs:subClassOf prov:Organization ;
+  openfacilityal:row "PROV: Organization -> prov:Organization (ResearchProject included)" .
+
+schema:CreativeWork
+  rdfs:subClassOf prov:Entity ;
+  openfacilityal:row "PROV: Dataset, works -> prov:Entity" .
+
+schema:Product
+  rdfs:subClassOf prov:Entity ;
+  openfacilityal:row "PROV: IndividualProduct (instruments, aliases), Product (sample) -> prov:Entity" .
+
+# Properties
+
+schema:object
+  rdfs:subPropertyOf prov:used ;
+  openfacilityal:row "PROV: object -> prov:used" .
+
+schema:startTime
+  rdfs:subPropertyOf prov:startedAtTime ;
+  openfacilityal:row "PROV: startTime -> prov:startedAtTime" .
+
+schema:endTime
+  rdfs:subPropertyOf prov:endedAtTime ;
+  openfacilityal:row "PROV: endTime -> prov:endedAtTime" .
+
+openfacilityal:row
+  a owl:AnnotationProperty ;
+  rdfs:comment "The row of README.md that the axiom or rule implements." .

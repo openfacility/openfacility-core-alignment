@@ -1,0 +1,6 @@
+{
+  "@context": ["https://schema.org", {"sosa": "http://www.w3.org/ns/sosa/"}],
+  "@type": "AssessAction",
+  "@id": "https://w3id.org/example/EXAMPLE-DATACAT-ES-900001",
+  "object": {"@type": ["Product", "sosa:Sample"], "name": "Sample typed twice"}
+}

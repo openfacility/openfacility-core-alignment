@@ -1,0 +1,15 @@
+# README.md, PROV: result -> prov:generated, when the result is not the next step of the access chain (a
+# Dataset of a session). The dataset prov:wasDerivedFrom the samples of the session. prov:wasGeneratedBy is the
+# inverse (owl:inverseOf in PROV-O), added by check_prov.py.
+PREFIX schema: <http://schema.org/>
+PREFIX prov:   <http://www.w3.org/ns/prov#>
+
+CONSTRUCT {
+  ?act prov:generated ?result .
+  ?result prov:wasDerivedFrom ?sample .
+}
+WHERE {
+  ?act a schema:Action ; schema:result ?result .
+  FILTER NOT EXISTS { ?result a schema:Action }
+  OPTIONAL { ?act schema:object ?sample }
+}

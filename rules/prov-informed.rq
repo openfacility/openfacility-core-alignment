@@ -1,0 +1,10 @@
+# README.md, PROV: result between the steps of the access chain -> prov:wasInformedBy, in the reverse direction
+# (AssessAction prov:wasInformedBy ScheduleAction, ScheduleAction prov:wasInformedBy ReserveAction).
+PREFIX schema: <http://schema.org/>
+PREFIX prov:   <http://www.w3.org/ns/prov#>
+
+CONSTRUCT { ?next prov:wasInformedBy ?act }
+WHERE {
+  ?act a schema:Action ; schema:result ?next .
+  ?next a schema:Action .
+}

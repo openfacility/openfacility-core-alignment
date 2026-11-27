@@ -1,0 +1,36 @@
+{
+  "@context": {
+    "sosa": "http://www.w3.org/ns/sosa/",
+    "ssn": "http://www.w3.org/ns/ssn/",
+    "time": "http://www.w3.org/2006/time#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "https://w3id.org/example/EXAMPLE-DATACAT-ES-141415",
+      "@type": "sosa:Observation",
+      "sosa:madeBySensor": {"@id": "https://doi.org/10.0000/example-instr-0001"},
+      "sosa:hasFeatureOfInterest": [
+        {"@id": "https://w3id.org/example/EXAMPLE-DATACAT-SAMPLE-141415-0001"},
+        {"@id": "_:sampleB2"}
+      ],
+      "sosa:hasResult": {"@id": "https://doi.org/10.0000/example-session-dataset-141415"},
+      "sosa:phenomenonTime": {
+        "@type": "time:Interval",
+        "time:hasBeginning": {
+          "@type": "time:Instant",
+          "time:inXSDDateTimeStamp": {"@value": "2026-09-26T08:10:00+00:00", "@type": "xsd:dateTimeStamp"}
+        },
+        "time:hasEnd": {
+          "@type": "time:Instant",
+          "time:inXSDDateTimeStamp": {"@value": "2026-09-26T23:40:00+00:00", "@type": "xsd:dateTimeStamp"}
+        }
+      },
+      "sosa:resultTime": {"@value": "2026-09-26T23:40:00Z", "@type": "xsd:dateTime"}
+    },
+    {"@id": "https://doi.org/10.0000/example-instr-0001", "@type": "sosa:Sensor"},
+    {"@id": "https://w3id.org/example/EXAMPLE-DATACAT-SAMPLE-141415-0001", "@type": "sosa:Sample"},
+    {"@id": "_:sampleB2", "@type": "sosa:Sample"},
+    {"@id": "https://doi.org/10.0000/example-session-dataset-141415", "@type": "sosa:Result"}
+  ]
+}
